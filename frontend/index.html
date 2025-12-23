@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Showroom</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; text-align:center; }
+    h1 { margin:30px; }
+    .cars { display:flex; justify-content:center; gap:20px; }
+    .card { background:white; padding:20px; border-radius:8px; width:220px; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+
+<h1>🚗 Car Showroom</h1>
+<div class="cars" id="cars"></div>
+
+<script>
+fetch("http://BACKEND_API_URL/api/cars")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("cars");
+    data.forEach(car => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<h3>${car.name}</h3><p>${car.price}</p>`;
+      container.appendChild(div);
+    });
+  });
+</script>
+
+</body>
+</html>
